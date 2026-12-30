@@ -170,6 +170,17 @@ img { display: block; max-width: 100%; }
   background: rgba(255,255,255,0.12);
   border: 1px solid rgba(255,255,255,0.22);
 }
+.btn-mini.kakao {
+  background: #FEE500;
+  color: #191919;
+  font-weight: 700;
+}
+.top-long { display: inline; }
+@media (max-width: 420px) {
+  .top-actions { gap: 6px; }
+  .top-actions .btn-mini { padding: 0 10px; font-size: 12.5px; }
+  .top-long { display: none; }
+}
 
 /* Hero */
 .hero {
@@ -259,6 +270,7 @@ img { display: block; max-width: 100%; }
 }
 .btn:active { transform: scale(0.98); }
 .btn-primary { background: #1E74EC; color: #fff; }
+.btn-kakao { background: #FEE500; color: #191919; font-weight: 700; }
 .btn-outline-light {
   background: rgba(255,255,255,0.1);
   color: #fff;
@@ -549,6 +561,22 @@ td:first-child { font-weight: 700; color: var(--ink); width: 115px; }
   color: #EEF5FF;
   white-space: pre-line;
 }
+.quote-ctas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.quote-ctas .btn {
+  width: 100%;
+  padding: 0 10px;
+  font-size: 14px;
+  font-family: inherit;
+  cursor: pointer;
+}
+.quote-ctas .btn-full { grid-column: 1 / -1; }
+@media (max-width: 380px) {
+  .quote-ctas .btn { padding: 0 6px; font-size: 13px; }
+}
 
 /* Process & Regions */
 .steps-grid {
@@ -635,8 +663,8 @@ td:first-child { font-weight: 700; color: var(--ink); width: 115px; }
   max-width: 720px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
 }
 .bottom-bar a {
   min-height: 46px;
@@ -646,9 +674,15 @@ td:first-child { font-weight: 700; color: var(--ink); width: 115px; }
   justify-content: center;
   font-size: 15px;
   font-weight: 800;
+  white-space: nowrap;
 }
 .bb-call { background: var(--blue); color: #fff; }
+.bb-kakao { background: #FEE500; color: #191919; }
 .bb-sms { background: var(--obsidian); color: #fff; }
+.bb-num { display: none; }
+@media (min-width: 680px) {
+  .bb-num { display: inline; }
+}
 
 .toast {
   position: fixed;
@@ -689,7 +723,8 @@ footer {
     </div>
     <div class="top-actions">
       <a class="btn-mini" href="tel:010-3565-9930">전화</a>
-      <a class="btn-mini ghost" href="#quote">견적계산</a>
+      <a class="btn-mini ghost" href="#quote">견적<span class="top-long">계산</span></a>
+      <a class="btn-mini kakao" href="https://open.kakao.com/o/s8kJKK3i" target="_blank" rel="noopener noreferrer">카톡</a>
     </div>
   </div>
 </header>
@@ -710,6 +745,7 @@ footer {
       </ul>
       <div class="hero-ctas">
         <a class="btn btn-primary" href="tel:010-3565-9930">📞 010-3565-9930 전화 상담</a>
+        <a class="btn btn-kakao" href="https://open.kakao.com/o/s8kJKK3i" target="_blank" rel="noopener noreferrer">💬 카카오톡 상담</a>
         <a class="btn btn-outline-light" href="#quote">🧮 월 납입금 계산 · 견적 문의</a>
       </div>
     </div>
@@ -830,7 +866,7 @@ footer {
     <div class="sec-head">
       <div class="sec-eyebrow">1:1 QUOTE SIMULATOR</div>
       <h2 class="sec-title">예상 월 납입금 계산 &amp; 간편 상담</h2>
-      <p class="sec-sub">차종과 선수금·할부 기간을 고르시면 예상 월 납입금을 바로 확인하고 문자 상담으로 연결할 수 있습니다.</p>
+      <p class="sec-sub">차종과 선수금·할부 기간을 고르시면 예상 월 납입금을 바로 확인한 뒤 전화·문자·카카오톡으로 상담을 연결할 수 있습니다.</p>
     </div>
 
     <div class="panel calc-grid">
@@ -880,13 +916,14 @@ footer {
           <div class="result-meta" id="resMeta"></div>
         </div>
         <div>
-          <div class="result-label" style="margin-bottom:6px">아래 문구를 길게 눌러 복사하거나 바로 전화 주세요</div>
+          <div class="result-label" style="margin-bottom:6px">아래 문구를 길게 눌러 복사하거나 전화·카카오톡으로 바로 문의해 주세요</div>
           <div class="msg-preview" id="msgPreview" style="user-select:text;-webkit-user-select:text"></div>
         </div>
-        <div class="hero-ctas">
-          <button type="button" class="btn btn-primary" id="btnCopy" style="flex:1;cursor:pointer;border:none;font:inherit">📋 문구 복사</button>
-          <a class="btn btn-ghost" id="btnSms" href="sms:01035659930" style="flex:1;background:#1E293B;color:#fff;border:1px solid rgba(255,255,255,0.2)">💬 문자 보내기</a>
-          <a class="btn btn-primary" href="tel:010-3565-9930" style="flex:1;background:#0F766E">📞 전화 상담</a>
+        <div class="quote-ctas">
+          <a class="btn btn-kakao btn-full" href="https://open.kakao.com/o/s8kJKK3i" target="_blank" rel="noopener noreferrer">💬 카카오톡 상담</a>
+          <a class="btn btn-primary" href="tel:010-3565-9930" style="background:#0F766E">📞 전화 상담</a>
+          <a class="btn btn-ghost" id="btnSms" href="sms:01035659930" style="background:#1E293B;color:#fff;border:1px solid rgba(255,255,255,0.2)">💬 문자 보내기</a>
+          <button type="button" class="btn btn-primary btn-full" id="btnCopy" style="border:none">📋 문구 복사</button>
         </div>
       </div>
     </div>
@@ -903,6 +940,7 @@ footer {
         <p>차종·트림 비교는 물론, 이달의 공식 프로모션·세제 혜택·출고 대기 일정까지 꼼꼼하게 챙겨드립니다. 부담 없이 견적만 비교해 보셔도 좋습니다.</p>
         <div class="hero-ctas">
           <a class="btn btn-primary" href="tel:010-3565-9930">📞 010-3565-9930 바로 연결</a>
+          <a class="btn btn-kakao" href="https://open.kakao.com/o/s8kJKK3i" target="_blank" rel="noopener noreferrer">💬 카카오톡 상담</a>
         </div>
       </div>
     </div>
@@ -956,8 +994,9 @@ footer {
 
 <div class="bottom-bar">
   <div class="bottom-bar-inner">
-    <a class="bb-call" href="tel:010-3565-9930">📞 010-3565-9930 전화</a>
-    <a class="bb-sms" href="#quote">🧮 월 납입금 계산</a>
+    <a class="bb-call" href="tel:010-3565-9930">📞 <span class="bb-num">010-3565-9930 </span>전화 상담</a>
+    <a class="bb-kakao" href="https://open.kakao.com/o/s8kJKK3i" target="_blank" rel="noopener noreferrer">💬 카톡 문의</a>
+    <a class="bb-sms" href="#quote">🧮 견적 계산</a>
   </div>
 </div>
 
